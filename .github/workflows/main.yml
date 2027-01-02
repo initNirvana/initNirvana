@@ -12,21 +12,28 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Overview & Languages
+      - name: General, Calendar & Languages
         uses: lowlighter/metrics@latest
         with:
           filename: github-metrics-left.svg
           base: header, activity, community, repositories, metadata
           config_timezone: Asia/Seoul
           config_padding: 0, 16 + 11%
+          config_order: base.header, isocalendar, languages, base.activity, base.community, base.repositories, base.metadata
           output_condition: data-changed
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
           plugin_languages: yes
+          plugin_languages_indepth: yes
+          plugin_languages_sections: most-used, recently-used
+          plugin_languages_details: lines, bytes-size, percentage
           plugin_languages_ignored: >-
             html, css, jupyter notebook
-          plugin_languages_details: bytes-size, percentage
+          plugin_languages_limit: 5
+          plugin_languages_recent_days: 30
           token: ${{ secrets.README_TOKEN }}
 
-      - name: Calendar, Repositories & Achievements
+      - name: Habits, Repositories, Achievements & Fortune
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
@@ -34,10 +41,12 @@ jobs:
           base: ""
           config_timezone: Asia/Seoul
           config_padding: 0, 16 + 11%
-          config_order: isocalendar, repositories, achievements
+          config_order: habits, repositories, achievements, fortune
           output_condition: data-changed
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
+          plugin_habits: yes
+          plugin_habits_facts: yes
+          plugin_habits_charts: yes
+          plugin_habits_trim: yes
           plugin_repositories: yes
           plugin_repositories_pinned: 4
           plugin_achievements: yes
@@ -46,4 +55,5 @@ jobs:
             scripter, explorer, infographile
           plugin_achievements_display: compact
           plugin_achievements_threshold: X
+          plugin_fortune: yes
           token: ${{ secrets.README_TOKEN }}
