@@ -6,7 +6,7 @@
 > - [ ] [`Omnibus`](https://github.com/initNirvana/Omnibus) — Exploring CS & math topics with Python
 > - [ ] Writing technical notes on [Blog](https://nirvana-article.netlify.app)
 
-[<img align="left" width="48%" alt="GitHub Metrics - Overview, Calendar, Languages & Topics" src="github-metrics-left.svg">](#) [<img align="right" width="48%" alt="GitHub Metrics - AniList, Repositories & Fortune" src="github-metrics-right.svg">](#)
+[<img align="left" width="45%" alt="GitHub Metrics - Overview, Calendar, Languages & Topics" src="github-metrics-left.svg">](#) [<img align="right" width="45%" alt="GitHub Metrics - AniList, Repositories & Fortune" src="github-metrics-right.svg">](#)
 
 <br clear="both" />
 
