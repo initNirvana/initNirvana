@@ -12,17 +12,17 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: General, Calendar & Languages
+      - name: General, Calendar, Languages & Topics
         uses: lowlighter/metrics@latest
         with:
           filename: github-metrics-left.svg
-          base: header, metadata
+          base: header, activity, community, repositories, metadata
           config_timezone: Asia/Seoul
           config_padding: 0, 16 + 11%
-          config_order: base.header, isocalendar, languages, base.metadata
+          config_order: base.header, isocalendar, languages, base.activity, base.community, base.repositories, topics, base.metadata
           output_condition: data-changed
           plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
+          plugin_isocalendar_duration: half-year
           plugin_languages: yes
           plugin_languages_indepth: yes
           plugin_languages_sections: most-used, recently-used
@@ -31,18 +31,29 @@ jobs:
             html, css, jupyter notebook
           plugin_languages_limit: 5
           plugin_languages_recent_days: 30
+          plugin_topics: yes
+          plugin_topics_mode: icons
+          plugin_topics_limit: 0
+          plugin_topics_sort: stars
           token: ${{ secrets.README_TOKEN }}
 
-      - name: Repositories, Activity & Fortune
+      - name: AniList, Repositories & Fortune
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
           filename: github-metrics-right.svg
-          base: activity, community, repositories
+          base: ""
           config_timezone: Asia/Seoul
           config_padding: 0, 16 + 11%
-          config_order: repositories, base.activity, base.community, base.repositories, fortune
+          config_order: anilist, repositories, fortune
           output_condition: data-changed
+          plugin_anilist: yes
+          plugin_anilist_user: initNirvana
+          plugin_anilist_medias: anime, manga
+          plugin_anilist_sections: favorites, characters
+          plugin_anilist_limit: 2
+          plugin_anilist_limit_characters: 22
+          plugin_anilist_shuffle: yes
           plugin_repositories: yes
           plugin_repositories_pinned: 4
           plugin_fortune: yes
