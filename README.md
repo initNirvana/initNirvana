@@ -1,11 +1,14 @@
-# Hi there, I'm GukHyeon Kim 👋
+> Hi, I'm **GukHyeon Kim** (`khkim`) 👋
+>
+> *inefficient Human* · South Korea · [Blog](https://nirvana-article.netlify.app)
+> - [x] [`LifeCoding`](https://github.com/initNirvana/LifeCoding) — CS & Python study archive (SICP, TPSLbyExample, Deep Learning from Scratch)
+> - [x] Daily dev workflow with `mise` + `uv` + `Neovim (LazyVim)`
+> - [ ] [`Omnibus`](https://github.com/initNirvana/Omnibus) — Exploring CS & math topics with Python
+> - [ ] Writing technical notes on [Blog](https://nirvana-article.netlify.app)
 
-<table>
-  <tbody>
-    <tr>
-    <td align="center">
-      <img src="github-metrics-left.svg" alt="" />
-    </td>
-    </tr>
-  </tbody>
-</table>
+<img align="left" width="49%" alt="GitHub Metrics - Overview & Languages" src="github-metrics-left.svg" />
+<img align="right" width="49%" alt="GitHub Metrics - Calendar, Repositories & Achievements" src="github-metrics-right.svg" />
+
+<br clear="both" />
+
+<sub>Infographics generated with <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a></sub>
